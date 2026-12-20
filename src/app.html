@@ -321,12 +321,25 @@ details[open] summary::after{content:"–"}
 .ramp{height:8px;border-radius:4px;background:linear-gradient(90deg,hsl(262 90% 62%),hsl(312 95% 60%),hsl(352 100% 62%),hsl(22 100% 58%),hsl(45 100% 58%))}
 .wchart .wl{animation:draw 1.4s cubic-bezier(.4,0,.2,1) both}
 @keyframes draw{from{stroke-dashoffset:1}}
+
+.streak{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 13px 0 11px;border-radius:999px;background:var(--fill)}
+.streak:empty{display:none}
+.streak svg{width:14px;height:18px}
+.streak b{font-family:var(--display);font-style:italic;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+.gauge{align-items:center;gap:6px;padding-bottom:18px}
+.gauge svg{width:100%;max-width:340px;height:auto;display:block;overflow:visible}
+.gauge .gd{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--dl);transform-box:fill-box;transform-origin:center}
+.gauge .gn{font-family:var(--display);font-style:italic;font-weight:800;font-size:92px;fill:var(--ink);letter-spacing:-1px}
+.gauge text{font-family:var(--display)}
+.vs{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--fill);font-family:var(--display);font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:13px;color:var(--ink2)}
+.vs i{font-style:normal;font-size:15px}
+.vs.up i{color:var(--c-ride)}.vs.down i{color:var(--c-strength)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
 <div class="app">
-  <div class="top"><div class="d" id="daycount"></div>
-    <button class="icon" data-a="settings" aria-label="Plan and settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
+  <div class="top"><div class="d" id="daycount"></div><div style="display:flex;gap:8px;align-items:center"><span class="streak" id="streak"></span>
+    <button class="icon" data-a="settings" aria-label="Plan and settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div></div>
   <div id="view" class="app"></div>
 </div>
 <nav class="tabs"><div>
@@ -539,10 +552,19 @@ function cardWeigh(d){const v=S.weights.w[d],prev=wBefore(d),dl=v!=null&&prev!=n
    '<button class="big '+(v!=null?'soft':'ink')+'" data-a="weigh" data-v="'+d+'">'+(v!=null?v.toFixed(1):'Log')+'</button></div></section>'}
 function cardMore(oh,list){const n=list.filter(x=>oh[x.id]).length;
   return'<section class="card"><div class="ch"><div class="blk g-ink">'+n+'/'+list.length+'</div><div class="grow"><h3>Also today</h3><p>Your own habits</p></div></div><div class="tiles">'+list.map(x=>tile(oh[x.id],'hab',x.id,esc(x.name),x.time+' · '+x.dur+' min')).join('')+'</div></section>'}
+function gaugeCard(d){const s=dayScore(d);if(s==null)return'';const y=dayScore(addD(d,-1)),pct=Math.round(s*100),rows=[[128,21],[110,18],[92,15]],dots=[];
+  rows.forEach(rw=>{for(let i=0;i<rw[1];i++){const a=i/(rw[1]-1);dots.push({a:a,x:150+rw[0]*Math.cos(Math.PI+a*Math.PI),y:146+rw[0]*Math.sin(Math.PI+a*Math.PI)})}});
+  dots.sort((p,q)=>p.a-q.a);const lit=Math.round(s*dots.length);
+  const c=dots.map((p,i)=>'<circle class="gd" style="--dl:'+(i*18)+'ms" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="6.2" fill="'+(i<lit?'hsl('+((262+p.a*143)%360).toFixed(0)+' 95% 58%)':'var(--fill)')+'"/>').join('');
+  const dy=y==null?null:pct-Math.round(y*100),isT=d===TODAY();
+  return'<section class="card gauge"><svg viewBox="0 0 300 168" role="img" aria-label="'+pct+' percent of '+(isT?'today':'the day')+' done"><defs><path id="ga" d="M8,146 A142,142 0 0 1 292,146"/></defs>'+
+   '<text font-size="11" letter-spacing="3" fill="var(--ink2)" font-weight="700"><textPath href="#ga" startOffset="50%" text-anchor="middle">'+(isT?'GOALS REACHED TODAY':'GOALS REACHED')+'</textPath></text>'+c+
+   '<text class="gn" x="150" y="134" text-anchor="middle" data-count="'+pct+'">'+pct+'</text><text x="150" y="158" text-anchor="middle" font-size="12" letter-spacing="3" font-weight="800" fill="var(--ink)">PERCENT</text></svg>'+
+   (dy==null?'':'<span class="vs '+(dy>=0?'up':'down')+'">'+Math.round(y*100)+'% yesterday <i>'+(dy>=0?'↗':'↘')+'</i></span>')+'</section>'}
 function vToday(){const d=ui.date,o=getDay(d),p=planFor(d),ws=weekStart(d),wk=rangeStats(ws,addD(ws,6)),c=S.cfg;
   const show={strength:p.strength||strFrac(o)>0||ui.extra[d+'strength'],ride:p.ride||o.ride||ui.extra[d+'ride'],mind:p.mind||mindFrac(o)>0||ui.extra[d+'mind']};
   const tk=k=>t2m(c.times[k==='ride'?(p.ride||'easy'):k]),order=['mind','strength','ride'].sort((a,b)=>tk(a)-tk(b));
-  let h='<div id="hero">'+hero()+'</div>'+strip()+recapCards();
+  let h='<div id="hero">'+hero()+'</div>'+strip()+gaugeCard(d)+recapCards();
   if(p.weigh||S.weights.w[d]!=null)h+=cardWeigh(d);
   order.forEach(k=>{if(!show[k])return;h+=k==='strength'?cardStrength(d,o,wk):k==='ride'?cardRide(d,o,wk,p):cardMind(d,o,wk)});
   h+=cardFuel(d,o,wk);
@@ -677,9 +699,10 @@ function readH(){const s=ui.sheet;if(!s||s.kind!=='habit')return;const h=H(s.arg
 function openItem(id){draft=null;hdraft=null;if(id.indexOf('c:')===0||(id[0]==='w'&&id.length<=2))openSheet('item',id);else openSheet('habit',id)}
 
 function render(){const t=TODAY(),n=Math.max(1,diffD(S.cfg.start,t)+1);
+  {const st=streaks();$('#streak').innerHTML=st.cur?'<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 0c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-6 1 1 2 2 2 3 0-4 1-6 2-9z" fill="url(#fl)"/><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB21A"/><stop offset="1" stop-color="#FF1F6B"/></linearGradient></defs></svg><b>'+st.cur+'</b>':'';$('#streak').setAttribute('aria-label',st.cur+' day streak')}
   $('#daycount').innerHTML='Day '+String(Math.min(n,365)).padStart(3,'0')+' <span>/ 365</span>';
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===ui.tab));
-  $('#view').innerHTML=ui.tab==='today'?vToday():ui.tab==='flow'?vFlow():ui.tab==='habits'?vHabits():vProgress();if(ui.tab==='progress')countUp()}
+  $('#view').innerHTML=ui.tab==='today'?vToday():ui.tab==='flow'?vFlow():ui.tab==='habits'?vHabits():vProgress();if(ui.tab==='progress'||ui.tab==='today')countUp()}
 
 /* ---------- sheets ---------- */
 function openSheet(kind,arg){ui.sheet={kind:kind,arg:arg,fresh:true};drawSheet()}
