@@ -1,0 +1,17 @@
+# Static site: no build step, publish the repo root.
+[build]
+  publish = "."
+
+# Always fetch fresh copies of the app shell so updates show up straight away.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"

@@ -12,6 +12,7 @@
   --g-mind:linear-gradient(135deg,#5B5BFF 0%,#B84DFF 100%);
   --g-fuel:linear-gradient(135deg,#1FD1FF 0%,#1F5BFF 100%);
   --g-night:linear-gradient(160deg,#0B1030 0%,#2A1766 60%,#5B2A8C 100%);
+  --viz:#0B0B0F; --viz-edge:transparent;
   --fg:var(--ink); --inv:var(--card); --soft:var(--fill); --mute:var(--ink2);
   --display:"Barlow Condensed","Arial Narrow","Helvetica Neue",sans-serif;
   --text:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI",Roboto,sans-serif;
@@ -19,8 +20,9 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#000000; --card:#1C1C1E; --ink:#F5F5F7; --ink2:#98989F; --ink3:#636366;
   --line:rgba(255,255,255,.1); --fill:rgba(118,118,128,.26); --shadow:none;
-  --c-strength:#FF5247; --c-ride:#C8FF3D; --c-mind:#A07BFF; --c-fuel:#3DA5FF; color-scheme:dark}}
+  --c-strength:#FF5247; --c-ride:#C8FF3D; --c-mind:#A07BFF; --c-fuel:#3DA5FF; --viz:#111114; --viz-edge:rgba(255,255,255,.08); color-scheme:dark}}
 :root[data-theme="dark"]{
+  --viz:#111114; --viz-edge:rgba(255,255,255,.08);
   --bg:#000000; --card:#1C1C1E; --ink:#F5F5F7; --ink2:#98989F; --ink3:#636366;
   --line:rgba(255,255,255,.1); --fill:rgba(118,118,128,.26); --shadow:none;
   --c-strength:#FF5247; --c-ride:#C8FF3D; --c-mind:#A07BFF; --c-fuel:#3DA5FF; color-scheme:dark}
@@ -264,6 +266,61 @@ details[open] summary::after{content:"–"}
 @keyframes fade{from{opacity:0}}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 @keyframes down{from{transform:translateY(-30px);opacity:0}}
+
+/* data viz: the stage cards are always dark, like a night-time stadium; colour arrives as light */
+.viz{background:var(--viz);box-shadow:inset 0 0 0 1px var(--viz-edge);color:#fff;--fg:#fff;--mute:rgba(255,255,255,.6);--soft:rgba(255,255,255,.1);--line:rgba(255,255,255,.12);position:relative;overflow:hidden;isolation:isolate}
+.viz::before,.viz::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(36px);opacity:.55;pointer-events:none}
+.viz::before{width:62%;aspect-ratio:1;right:-18%;top:-24%;background:radial-gradient(circle,#FF1F6B,transparent 68%)}
+.viz::after{width:55%;aspect-ratio:1;left:-20%;bottom:-30%;background:radial-gradient(circle,#5B5BFF,transparent 68%)}
+.vz-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vz-top .pill{background:rgba(255,255,255,.12)}
+.vz-rings{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:center}
+.rings{width:100%;max-width:200px;height:auto;display:block;overflow:visible}
+.rings .arc{animation:ringIn 1.2s cubic-bezier(.2,.9,.25,1) both;animation-delay:var(--d);filter:drop-shadow(0 0 6px var(--gc))}
+@keyframes ringIn{from{stroke-dashoffset:var(--c)}}
+.legend{display:flex;flex-direction:column;gap:11px;min-width:0}
+.lg{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
+.lg i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 10px var(--gc)}
+.lg span{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg b{font-family:var(--display);font-style:italic;font-weight:800;font-size:23px;line-height:1;font-variant-numeric:tabular-nums}
+.vz-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.vz-foot b{font-family:var(--display);font-style:italic;font-weight:800;font-size:40px;line-height:.85;display:block;font-variant-numeric:tabular-nums}
+.vz-foot b small{font-size:18px;color:var(--mute)}
+.vz-foot>div>span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
+.vz-foot .hot b{background:linear-gradient(135deg,#FFB21A,#FF1F6B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stk-wrap{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:168px}
+.stk-col{display:flex;flex-direction:column;align-items:center;gap:7px;min-height:0}
+.stk{flex:1;width:100%;max-width:38px;border-radius:12px;background:var(--fill);display:flex;flex-direction:column-reverse;overflow:hidden;transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.9,.25,1) both;animation-delay:var(--dl)}
+.stk i{display:block;width:100%;flex:none}
+.stk i+i{box-shadow:0 -1.5px 0 var(--card)}
+.stk-col em{font-style:normal;font-size:11px;font-weight:700;color:var(--ink3)}
+.stk-col.now em{color:var(--c-strength)}
+.stk-col.now .stk{box-shadow:inset 0 0 0 2px var(--ink)}
+.stk-col b{font-family:var(--display);font-style:italic;font-weight:800;font-size:15px;line-height:1;font-variant-numeric:tabular-nums;min-height:15px}
+@keyframes grow{from{transform:scaleY(0)}}
+.keys{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11.5px;font-weight:600;color:var(--ink2);align-items:center}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.keys i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.dna-wrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.dna{display:grid;gap:5px 2px;align-items:center;min-width:300px}
+.dna em{font-style:normal;font-size:9.5px;font-weight:700;color:var(--ink3);text-align:center;font-variant-numeric:tabular-nums}
+.dna em.now{color:var(--c-strength)}
+.dna .rn{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.dna i{display:block;aspect-ratio:1;border-radius:50%;width:100%;max-width:13px;justify-self:center}
+.dna i.on{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--dl)}
+.dna i.miss{box-shadow:inset 0 0 0 1.5px var(--ink3);opacity:.45}
+.dna i.off{background:var(--ink3);opacity:.35;transform:scale(.3)}
+.dna i.tday{outline:1.5px solid var(--ink);outline-offset:1px}
+@keyframes pop{from{transform:scale(0)}}
+.orbit{width:100%;height:auto;display:block;overflow:visible}
+.orbit .dot{animation:fadeUp .6s both;animation-delay:var(--dl)}
+.orbit .today{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}
+.orbit text{font-family:var(--display);font-weight:700;text-transform:uppercase}
+@keyframes fadeUp{from{opacity:0}}
+@keyframes pulse{50%{transform:scale(1.9);opacity:.55}}
+.ramp{height:8px;border-radius:4px;background:linear-gradient(90deg,hsl(262 90% 62%),hsl(312 95% 60%),hsl(352 100% 62%),hsl(22 100% 58%),hsl(45 100% 58%))}
+.wchart .wl{animation:draw 1.4s cubic-bezier(.4,0,.2,1) both}
+@keyframes draw{from{stroke-dashoffset:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -518,31 +575,75 @@ function scoreCard(r,note){return'<section class="card"><div class="score"><div 
 function weightCard(from,to){const ks=wKeys(),all=ks.map(k=>S.weights.w[k]);let body;
   if(ks.length<2)body='<p class="mute" style="margin:0;font-size:13.5px">'+(ks.length?'One weigh-in logged. The line starts with the second.':'Log your weight once a week and the year’s line draws itself here.')+'</p>';
   else{const mn=Math.min.apply(0,all),mx=Math.max.apply(0,all),sp=(mx-mn)||1,W=320,H=96,P=8,x0=parse(ks[0]).getTime(),xs=(parse(ks[ks.length-1]).getTime()-x0)||1;
-    const pts=ks.map((k,i)=>[P+(parse(k).getTime()-x0)/xs*(W-2*P),P+(1-(all[i]-mn)/sp)*(H-2*P)]),line=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),lp=pts[pts.length-1];
-    body='<svg class="wchart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Weight from '+all[0]+' to '+all[all.length-1]+' kg"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF3B30" stop-opacity=".28"/><stop offset="1" stop-color="#FF3B30" stop-opacity="0"/></linearGradient></defs>'+
-     '<polygon fill="url(#wg)" points="'+P+','+H+' '+line+' '+(W-P)+','+H+'"/><polyline fill="none" stroke="#FF3B30" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="'+line+'"/><circle cx="'+lp[0]+'" cy="'+lp[1]+'" r="4.5" fill="#FF3B30"/></svg>'+
+    const pts=ks.map((k,i)=>[P+(parse(k).getTime()-x0)/xs*(W-2*P),P+(1-(all[i]-mn)/sp)*(H-2*P)]),path=smooth(pts),lp=pts[pts.length-1];
+    body='<svg class="wchart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Weight from '+all[0]+' to '+all[all.length-1]+' kg"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF1F6B" stop-opacity=".32"/><stop offset="1" stop-color="#FF1F6B" stop-opacity="0"/></linearGradient><linearGradient id="wl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB21A"/><stop offset="1" stop-color="#FF1F6B"/></linearGradient></defs>'+
+     '<path fill="url(#wg)" d="'+path+' L'+lp[0].toFixed(1)+','+H+' L'+pts[0][0].toFixed(1)+','+H+' Z"/><path class="wl" pathLength="1" stroke-dasharray="1" fill="none" stroke="url(#wl)" stroke-width="3" stroke-linecap="round" d="'+path+'" style="filter:drop-shadow(0 2px 6px rgba(255,31,107,.45))"/>'+
+     pts.slice(0,-1).map(q=>'<circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="2.2" fill="#FF1F6B" opacity=".55"/>').join('')+'<circle cx="'+lp[0].toFixed(1)+'" cy="'+lp[1].toFixed(1)+'" r="9" fill="#FF1F6B" opacity=".18"/><circle cx="'+lp[0].toFixed(1)+'" cy="'+lp[1].toFixed(1)+'" r="4.5" fill="#FF1F6B"/></svg>'+
      '<div class="line mute" style="min-height:0;font-size:12px;font-weight:600"><span>'+fmtDay(ks[0])+' · '+all[0].toFixed(1)+'</span><span>Low '+mn.toFixed(1)+' · High '+mx.toFixed(1)+'</span></div>'}
   const cur=all.length?all[all.length-1]:null,w0=from?wBefore(from):(all.length>1?all[0]:null),w1=from?wInRange(from,to):cur,dl=w0!=null&&w1!=null?w1-w0:null;
   return'<section class="card"><div class="wline"><div><span class="eyebrow mute">Weight</span><div class="v d num">'+(cur!=null?cur.toFixed(1):'–')+'<small> kg</small></div></div>'+
    '<div style="text-align:right"><div class="mute" style="font-size:12.5px;margin-bottom:8px">'+(dl==null?'No change to show yet':(dl>0?'+':'')+dl.toFixed(1)+' kg '+(from?'this period':'since day one'))+'</div><button class="big ink" style="height:42px;font-size:17px" data-a="weigh" data-v="'+TODAY()+'">Log weight</button></div></div>'+body+'</section>'}
+const PIL=[{k:'strength',n:'Strength',a:'#FF6A1A',b:'#FF1F6B'},{k:'ride',n:'Ride',a:'#DFFF3D',b:'#3DF2A8'},{k:'mind',n:'Mind',a:'#7A6BFF',b:'#C24DFF'},{k:'fuel',n:'Fuel',a:'#1FD1FF',b:'#1F6BFF'}];
+const pillarNums=r=>({strength:[r.strength,r.T.strength],ride:[r.ride,r.T.ride],mind:[r.mind,r.T.mind],fuel:[r.waterDays+r.salad+r.sugar,r.T.daily+r.T.salad+r.T.sugar]});
+function ringsSvg(nums){let defs='',arcs='';
+  PIL.forEach((p,i)=>{const R=86-i*20,c=2*Math.PI*R,a=nums[p.k],v=a[1]?Math.min(1,a[0]/a[1]):0;
+    defs+='<linearGradient id="rg-'+p.k+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+p.a+'"/><stop offset="1" stop-color="'+p.b+'"/></linearGradient>';
+    arcs+='<circle cx="100" cy="100" r="'+R+'" fill="none" stroke="'+p.b+'" stroke-opacity=".18" stroke-width="15"/>';
+    if(v>0)arcs+='<circle class="arc" style="--c:'+c.toFixed(1)+';--d:'+(i*.12)+'s;--gc:'+p.b+'" cx="100" cy="100" r="'+R+'" fill="none" stroke="url(#rg-'+p.k+')" stroke-width="15" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+(c*(1-v)).toFixed(1)+'" transform="rotate(-90 100 100)"/>'});
+  return'<svg class="rings" viewBox="0 0 200 200" role="img" aria-label="'+PIL.map(p=>p.n+' '+nums[p.k][0]+' of '+nums[p.k][1]).join(', ')+'"><defs>'+defs+'</defs>'+arcs+'</svg>'}
+function streaks(){const t=TODAY();let run=0,best=0;for(let d=S.cfg.start;d<=t;d=addD(d,1)){const s=dayScore(d);if(s!=null&&s>=.6){run++;if(run>best)best=run}else if(d!==t)run=0}return{cur:run,best:best}}
+function stageCard(label,r){const nums=pillarNums(r),st=streaks();
+  return'<section class="card viz"><div class="vz-top"><span class="eyebrow" style="color:var(--mute)">'+esc(label)+'</span><span class="pill">'+r.hit+' of '+r.of+' targets</span></div>'+
+   '<div class="vz-rings">'+ringsSvg(nums)+'<div class="legend">'+PIL.map(p=>'<div class="lg"><i style="--gc:'+p.b+';background:linear-gradient(135deg,'+p.a+','+p.b+')"></i><span>'+p.n+'</span><b>'+(nums[p.k][1]?nums[p.k][0]+'<small style="font-size:15px;opacity:.55">/'+nums[p.k][1]+'</small>':'–')+'</b></div>').join('')+'</div></div>'+
+   '<div class="vz-foot"><div><b><span data-count="'+Math.round(r.score*100)+'">'+Math.round(r.score*100)+'</span><small>%</small></b><span>'+verdict(r.score).replace('.','')+'</span></div>'+
+   '<div class="hot"><b data-count="'+st.cur+'">'+st.cur+'</b><span>Day streak</span></div><div><b data-count="'+st.best+'">'+st.best+'</b><span>Best streak</span></div></div></section>'}
+const PG={strength:'strength',ride:'ride',mind:'mind',water:'fuel',salad:'fuel',sugar:'fuel'};
+function partG(k){if(PG[k])return PG[k];const x=S.cfg.habits.find(h=>'h:'+h.id===k);return x?x.g:'mind'}
+function weekBars(ws){const t=TODAY();let h='<section class="card"><div class="ptitle" style="gap:12px"><span class="eyebrow mute">Day by day</span><span class="mute" style="font-size:12px;font-weight:600">Each block is one habit done</span></div><div class="stk-wrap">';
+  for(let i=0;i<7;i++){const d=addD(ws,i),s=dayScore(d),a=s==null?[]:dayParts(d);
+    h+='<div class="stk-col'+(d===t?' now':'')+'"><b>'+(s==null?'':Math.round(s*100))+'</b><div class="stk" style="--dl:'+(i*60)+'ms">'+a.filter(x=>x.v>0).map(x=>'<i style="height:'+(x.v/a.length*100).toFixed(2)+'%;background:var(--g-'+partG(x.k)+')"></i>').join('')+'</div><em>'+D1[i]+'</em></div>'}
+  return h+'</div><div class="keys">'+PIL.map(p=>'<span><i style="background:linear-gradient(135deg,'+p.a+','+p.b+')"></i>'+p.n+'</span>').join('')+'</div></section>'}
+function dnaRows(){const c=S.cfg,w=d=>dow(d),rows=[
+  {n:'Strength',g:'strength',f:(d,o,p)=>[p.strength,strFrac(o)]},{n:'Ride',g:'ride',f:(d,o,p)=>[!!p.ride,o.ride?1:0]},{n:'Mind',g:'mind',f:(d,o,p)=>[p.mind,mindFrac(o)]},
+  {n:'Water',g:'fuel',f:(d,o)=>[true,Math.min(1,(o.water||0)/GOAL)]},{n:'Salad',g:'fuel',f:(d,o)=>[c.plan.salad.includes(w(d)),o.salad?1:0]},{n:'Sugar',g:'fuel',f:(d,o)=>[c.plan.sugar.includes(w(d)),o.sugar?1:0]}];
+  c.habits.forEach(x=>rows.push({n:x.name,g:x.g,f:(d,o)=>[x.days.includes(w(d)),o.h&&o.h[x.id]?1:0]}));return rows}
+function dnaCard(ms,me){const t=TODAY(),days=[];for(let d=ms;d<=me;d=addD(d,1))days.push(d);
+  let h='<section class="card"><div class="ptitle" style="gap:12px"><span class="eyebrow mute">Habit DNA</span><span class="mute" style="font-size:12px;font-weight:600">One row per habit, one dot per day</span></div><div class="dna-wrap"><div class="dna" style="grid-template-columns:74px repeat('+days.length+',minmax(0,1fr))"><span></span>'+
+   days.map(d=>{const n=parse(d).getDate();return'<em class="'+(d===t?'now':'')+'">'+(((n-1)%5===0&&Math.abs(diffD(d,t))>2)||d===t?n:'')+'</em>'}).join('');
+  dnaRows().forEach((r,ri)=>{h+='<span class="rn">'+esc(r.n)+'</span>';days.forEach((d,di)=>{if(d>t||d<S.cfg.start){h+='<i></i>';return}
+    const q=r.f(d,getDay(d),planFor(d)),tc=d===t?' tday':'';
+    h+=q[1]>0?'<i class="on'+tc+'" style="--dl:'+(di*14+ri*30)+'ms;background:var(--g-'+r.g+');opacity:'+(.4+.6*q[1]).toFixed(2)+'"></i>':q[0]?'<i class="miss'+tc+'"></i>':'<i class="off'+tc+'"></i>'})});
+  return h+'</div></div><div class="keys"><span><i style="background:var(--g-strength);border-radius:50%"></i>Done</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--ink3);border-radius:50%;opacity:.6"></i>Missed</span><span><i style="background:var(--ink3);border-radius:50%;transform:scale(.4);opacity:.5"></i>Not planned</span></div></section>'}
+const heat=s=>s<=0?'rgba(255,255,255,.2)':'hsl('+((262+s*143)%360).toFixed(0)+' '+(88+s*12).toFixed(0)+'% '+(52+s*8).toFixed(0)+'%)';
+function orbitCard(){const c=S.cfg,t=TODAY(),hs=weekStart(c.start),W=53,cx=200,cy=200,r0=70,r1=178,sp=(r1-r0)/6,n=Math.min(365,Math.max(1,diffD(c.start,t)+1)),st=streaks();let dots='',lab='',today='',sum=0,cnt=0;
+  for(let w=0;w<W;w++){const ang=-Math.PI/2+(w+.5)/W*2*Math.PI;for(let k=0;k<7;k++){const d=addD(hs,w*7+k),R=r0+k*sp,x=(cx+R*Math.cos(ang)).toFixed(1),y=(cy+R*Math.sin(ang)).toFixed(1),rad=(Math.min(sp,2*Math.PI*R/W)*.36).toFixed(2);
+    const s=(d<c.start||d>t)?null:dayScore(d);if(s!=null){sum+=s;cnt++}
+    if(d===t)today='<circle class="today" cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+(s?heat(s):'#fff')+'"/>';
+    else dots+='<circle class="dot" style="--dl:'+(w*14)+'ms" cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+(s==null?'rgba(255,255,255,.07)':heat(s))+'"/>'}}
+  const sd=parse(hs);for(let m=0;m<13;m++){const d=ymd(new Date(sd.getFullYear(),sd.getMonth()+m,1)),wk=diffD(hs,d)/7;if(wk<0||wk>=W)continue;const ang=-Math.PI/2+wk/W*2*Math.PI,R=r1+16;
+    lab+='<text x="'+(cx+R*Math.cos(ang)).toFixed(1)+'" y="'+(cy+R*Math.sin(ang)+3.5).toFixed(1)+'" text-anchor="middle" font-size="11" fill="rgba(255,255,255,.55)" letter-spacing="1">'+MN[parse(d).getMonth()]+'</text>'}
+  const pr=r0-16,pc=2*Math.PI*pr,avg=cnt?Math.round(sum/cnt*100):0;
+  return'<section class="card viz"><div class="vz-top"><span class="eyebrow" style="color:var(--mute)">The year in orbit</span><span class="pill">'+(365-n)+' to go</span></div>'+
+   '<svg class="orbit" viewBox="-12 -12 424 424" role="img" aria-label="Day '+n+' of 365. Each dot is a day, coloured by how much of it you completed."><defs><linearGradient id="yr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB21A"/><stop offset="1" stop-color="#FF1F6B"/></linearGradient></defs>'+
+   '<circle cx="'+cx+'" cy="'+cy+'" r="'+pr+'" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="5"/><circle class="arc" style="--c:'+pc.toFixed(1)+';--d:0s;--gc:#FF1F6B" cx="'+cx+'" cy="'+cy+'" r="'+pr+'" fill="none" stroke="url(#yr)" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+pc.toFixed(1)+'" stroke-dashoffset="'+(pc*(1-n/365)).toFixed(1)+'" transform="rotate(-90 '+cx+' '+cy+')"/>'+
+   dots+today+lab+'<text x="'+cx+'" y="'+(cy+12)+'" text-anchor="middle" font-size="58" font-style="italic" font-weight="800" fill="#fff" data-count="'+n+'">'+n+'</text><text x="'+cx+'" y="'+(cy+30)+'" text-anchor="middle" font-size="11" fill="rgba(255,255,255,.6)" letter-spacing="2">DAY OF 365</text></svg>'+
+   '<div style="display:flex;flex-direction:column;gap:6px"><div class="ramp"></div><div class="line" style="min-height:0;font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.07em"><span>Light day</span><span>Full day</span></div><p style="margin:0;font-size:12px;color:var(--mute)">One dot per day. Weeks run clockwise from the top, Monday on the inside ring.</p></div>'+
+   '<div class="vz-foot"><div class="hot"><b data-count="'+st.cur+'">'+st.cur+'</b><span>Day streak</span></div><div><b data-count="'+st.best+'">'+st.best+'</b><span>Best streak</span></div><div><b><span data-count="'+avg+'">'+avg+'</span><small>%</small></b><span>Average day</span></div></div></section>'}
+function smooth(pts){const f=q=>q[0].toFixed(1)+','+q[1].toFixed(1);if(pts.length<3)return'M'+pts.map(f).join(' L');let d='M'+f(pts[0]);
+  for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=' C'+f([p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6])+' '+f([p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6])+' '+f(p2)}return d}
+function countUp(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+  document.querySelectorAll('#view [data-count]').forEach(el=>{const to=+el.dataset.count;if(!(to>0))return;const t0=performance.now();el.textContent='0';
+    const f=now=>{const k=Math.min(1,(now-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 function vProgress(){const t=TODAY(),c=S.cfg;
   let h='<div class="seg three" style="background:var(--fill)"><button class="'+(ui.pv==='week'?'on':'')+'" data-a="pv" data-v="week">Week</button><button class="'+(ui.pv==='month'?'on':'')+'" data-a="pv" data-v="month">Month</button><button class="'+(ui.pv==='year'?'on':'')+'" data-a="pv" data-v="year">Year</button></div>';
   if(ui.pv==='week'){const ws=addD(weekStart(t),ui.off.week*7),we=addD(ws,6),r=rangeStats(ws,we);
     h+='<div class="ptitle"><button class="nav" data-a="pnav" data-v="-1" aria-label="Previous week">‹</button><h2 class="d">'+(ui.off.week===0?'This week':ui.off.week===-1?'Last week':weekLabel(ws))+'</h2><button class="nav" data-a="pnav" data-v="1" aria-label="Next week"'+(ui.off.week>=0?' disabled':'')+'>›</button></div>'+
-     scoreCard(r,weekLabel(ws)+'<br>'+r.hit+' of '+r.of+' targets hit');
-    let b='<section class="card"><span class="eyebrow mute">Day by day</span><div class="bars">';for(let i=0;i<7;i++){const s=dayScore(addD(ws,i));b+='<div><i class="'+(s?'':'z')+'" style="height:'+Math.max(4,Math.round((s||0)*100))+'%"></i><em>'+D1[i]+'</em></div>'}
-    h+=b+'</div></section>'+quotaCard(r)+weightCard(ws,we)}
+     stageCard(weekLabel(ws),r)+weekBars(ws)+quotaCard(r)+weightCard(ws,we)}
   else if(ui.pv==='month'){const n=parse(t),m0=new Date(n.getFullYear(),n.getMonth()+ui.off.month,1),ms=ymd(m0),me=ymd(new Date(m0.getFullYear(),m0.getMonth()+1,0)),r=rangeStats(ms,me);
     h+='<div class="ptitle"><button class="nav" data-a="pnav" data-v="-1" aria-label="Previous month">‹</button><h2 class="d">'+MF[m0.getMonth()]+'</h2><button class="nav" data-a="pnav" data-v="1" aria-label="Next month"'+(ui.off.month>=0?' disabled':'')+'>›</button></div>'+
-     scoreCard(r,m0.getFullYear()+'<br>'+r.hit+' of '+r.of+' targets hit');
-    let cal='<section class="card"><div class="cal">'+D1.map(x=>'<em>'+x+'</em>').join('');for(let i=0;i<dow(ms);i++)cal+='<span class="off"></span>';
-    for(let d=ms;d<=me;d=addD(d,1)){const s=dayScore(d);cal+='<span class="'+(s>=.55?'hi':'')+(d===t?' now':'')+'" style="--o:'+(s==null?0:(.12+s*.88).toFixed(2))+'"><b>'+parse(d).getDate()+'</b></span>'}
-    h+=cal+'</div></section>'+quotaCard(r)+weightCard(ms,me)}
-  else{const n=Math.min(365,Math.max(1,diffD(c.start,t)+1)),end=addD(c.start,364),r=rangeStats(c.start,end<t?end:t),hs=weekStart(c.start);
-    let heat='';for(let i=0;i<53*7;i++){const d=addD(hs,i),s=dayScore(d);heat+='<i class="'+(d===t?'now':'')+'" style="--o:'+(s==null||d<c.start?0:(.15+s*.85).toFixed(2))+'"></i>'}
-    h+='<section class="card"><div class="score"><div class="v d num">'+n+'<small> / 365</small></div><p><b class="d" style="font-size:26px;color:var(--ink);display:block">'+(365-n)+' to go</b>Started '+fmtDay(c.start)+'</p></div><div class="track"><i style="width:'+(n/365*100)+'%"></i></div></section>'+
-     '<section class="card"><span class="eyebrow mute">The year, one square a day</span><div class="heat">'+heat+'</div></section>'+
-     '<section class="card"><div class="stats"><div class="stat"><b>'+r.strength+'</b><small>Strength</small></div><div class="stat"><b>'+r.ride+'</b><small>Rides</small></div><div class="stat"><b>'+r.mind+'</b><small>Sits</small></div><div class="stat"><b>'+L(r.waterMl)+'</b><small>Litres</small></div><div class="stat"><b>'+r.salad+'</b><small>Salad days</small></div><div class="stat"><b>'+r.sugar+'</b><small>Low sugar</small></div></div></section>'+weightCard(null,null)}
+     stageCard(MF[m0.getMonth()]+' '+m0.getFullYear(),r)+dnaCard(ms,me)+quotaCard(r)+weightCard(ms,me)}
+  else{const end=addD(c.start,364),r=rangeStats(c.start,end<t?end:t);
+    h+=orbitCard()+'<section class="card"><div class="stats"><div class="stat"><b>'+r.strength+'</b><small>Strength</small></div><div class="stat"><b>'+r.ride+'</b><small>Rides</small></div><div class="stat"><b>'+r.mind+'</b><small>Sits</small></div><div class="stat"><b>'+L(r.waterMl)+'</b><small>Litres</small></div><div class="stat"><b>'+r.salad+'</b><small>Salad days</small></div><div class="stat"><b>'+r.sugar+'</b><small>Low sugar</small></div></div></section>'+weightCard(null,null)}
   return h}
 
 /* habits page */
@@ -578,7 +679,7 @@ function openItem(id){draft=null;hdraft=null;if(id.indexOf('c:')===0||(id[0]==='
 function render(){const t=TODAY(),n=Math.max(1,diffD(S.cfg.start,t)+1);
   $('#daycount').innerHTML='Day '+String(Math.min(n,365)).padStart(3,'0')+' <span>/ 365</span>';
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===ui.tab));
-  $('#view').innerHTML=ui.tab==='today'?vToday():ui.tab==='flow'?vFlow():ui.tab==='habits'?vHabits():vProgress()}
+  $('#view').innerHTML=ui.tab==='today'?vToday():ui.tab==='flow'?vFlow():ui.tab==='habits'?vHabits():vProgress();if(ui.tab==='progress')countUp()}
 
 /* ---------- sheets ---------- */
 function openSheet(kind,arg){ui.sheet={kind:kind,arg:arg,fresh:true};drawSheet()}

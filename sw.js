@@ -1,5 +1,5 @@
 // Network first, so updates arrive straight away; the cached copy keeps the app opening offline.
-const C='yearone-v2';
+const C='yearone-v3';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
