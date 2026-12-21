@@ -351,6 +351,78 @@ details[open] summary::after{content:"–"}
 .vs{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:var(--fill);font-family:var(--display);font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:13px;color:var(--ink2)}
 .vs i{font-style:normal;font-size:15px}
 .vs.up i{color:var(--c-ride)}.vs.down i{color:var(--c-strength)}
+
+/* ---- motivation layer ---- */
+.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95}
+.popped{animation:popc .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes popc{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
+.streak .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite alternate}
+.streak.hot svg{filter:drop-shadow(0 0 4px #FF6A1A)}
+.streak.blaze svg{filter:drop-shadow(0 0 7px #FF1F6B) drop-shadow(0 0 2px #FFB21A)}
+@keyframes flick{0%{transform:scale(1,1) skewX(0)}40%{transform:scale(.96,1.07) skewX(-3deg)}100%{transform:scale(1.03,.97) skewX(2deg)}}
+.glass{width:46px;flex:none;margin-right:6px}
+.glass svg{width:100%;height:auto;display:block}
+.glass .wv{animation:rise .9s cubic-bezier(.3,1.3,.5,1) both}
+.glass .w1{animation:wave 2.6s linear infinite}
+.glass .w2{animation:wave 3.8s linear infinite reverse}
+.glass .bub circle{animation:bub 3s ease-in infinite}.glass .bub circle:nth-child(2){animation-delay:1s}.glass .bub circle:nth-child(3){animation-delay:2s}
+@keyframes rise{from{transform:translateY(var(--y0))}to{transform:translateY(var(--y1))}}
+.glass .wv{transform:translateY(var(--y1))}
+@keyframes wave{to{transform:translateX(-60px)}}
+@keyframes bub{0%{transform:translateY(0);opacity:0}20%{opacity:.7}100%{transform:translateY(-70px);opacity:0}}
+.lvl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding-top:12px;border-top:1px solid var(--line)}
+.lname{font-family:var(--display);font-style:italic;font-weight:800;font-size:20px;text-transform:uppercase;color:transparent;line-height:1}
+.lbar{display:block;height:8px;border-radius:4px;background:var(--fill);overflow:hidden}
+.lbar i{display:block;height:100%;border-radius:4px;animation:fillx 1.2s cubic-bezier(.2,.9,.25,1) both}
+.lbar.big{height:12px;border-radius:6px;background:rgba(255,255,255,.12)}
+.lxp{font-size:11.5px;font-weight:700;color:var(--ink2)}
+@keyframes fillx{from{width:0}}
+.chal h3{margin:0;font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;line-height:.95}
+.cbar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.cbar i{display:block;height:100%;border-radius:5px;animation:fillx 1.2s cubic-bezier(.2,.9,.25,1) both}
+.chal.done .cbar i{background:var(--fg)!important}
+.miss2{gap:6px;animation:shake .7s .2s both}
+@keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.wk-closed b{font-size:26px}
+.seg.four{grid-template-columns:repeat(4,1fr)}.seg.four button{font-size:14px;letter-spacing:.04em}
+.moment{position:fixed;inset:0;z-index:90;display:grid;place-items:center;text-align:center;color:#fff;cursor:pointer;
+  background:radial-gradient(circle at 50% 28%,color-mix(in srgb,var(--ca) 70%,transparent),transparent 58%),radial-gradient(circle at 85% 95%,color-mix(in srgb,var(--cb) 65%,transparent),transparent 55%),#07070A;
+  padding:calc(24px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));animation:fade .25s}
+.mo-in{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:420px}
+.mo-in .eyebrow{color:rgba(255,255,255,.75)}
+.mo-in h2{margin:0;font-size:clamp(64px,20vw,110px);line-height:.85;text-wrap:balance;animation:slam .6s cubic-bezier(.2,1.4,.4,1) both;text-shadow:0 6px 40px color-mix(in srgb,var(--cb) 60%,transparent)}
+.mo-in p{margin:0;font-size:15px;color:rgba(255,255,255,.8);max-width:32ch}
+.mo-btn{margin-top:16px;background:#fff;color:#0B0B0F}
+.mo-medal{animation:spin .9s cubic-bezier(.2,1.2,.4,1) both;filter:drop-shadow(0 12px 40px color-mix(in srgb,var(--ca) 70%,transparent))}
+.lv-badge{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-style:italic;font-weight:800;font-size:76px;color:#0B0B0F;animation:spin .9s cubic-bezier(.2,1.2,.4,1) both;box-shadow:0 0 60px color-mix(in srgb,var(--ca) 70%,transparent)}
+@keyframes slam{from{transform:scale(1.6);opacity:0;filter:blur(8px)}}
+@keyframes spin{from{transform:perspective(500px) rotateY(-540deg) scale(.3);opacity:0}}
+.story{position:fixed;inset:0;z-index:92;display:flex;flex-direction:column;cursor:pointer;color:var(--fg);
+  padding:calc(14px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));animation:fade .2s}
+.story.g-ink{background:#0B0B0F;--fg:#fff;--mute:rgba(255,255,255,.7);color:#fff}
+.st-bars{display:flex;gap:4px}.st-bars i{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--fg) 30%,transparent);overflow:hidden}
+.st-bars i b{display:block;height:100%;width:0;background:var(--fg)}.st-bars i.full b{width:100%}.st-bars i.run b{animation:fillx2 4.2s linear forwards}
+@keyframes fillx2{to{width:100%}}
+.st-x{position:absolute;top:calc(24px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;font-size:28px;line-height:1;display:grid;place-items:center;color:var(--fg)}
+.st-body{margin-top:auto;display:flex;flex-direction:column;gap:12px;animation:stIn .55s cubic-bezier(.2,1,.3,1) both}
+.st-body .eyebrow{font-size:16px;color:var(--mute)}
+.st-num{font-size:clamp(130px,44vw,220px);line-height:.8;letter-spacing:-.02em}
+.st-num small{font-size:.32em;color:var(--mute);letter-spacing:0}
+.st-word{font-size:clamp(72px,22vw,130px);text-wrap:balance}
+.st-body p{margin:0;font-size:17px;font-weight:500;color:var(--mute);max-width:30ch}
+@keyframes stIn{from{transform:translateY(40px);opacity:0}}
+.forest{width:100%;height:auto;display:block}
+.tree{transform-box:fill-box;transform-origin:50% 100%;animation:grow .7s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--dl)}
+.lvcard{gap:12px}
+.lv-name{font-size:clamp(64px,19vw,96px);background:linear-gradient(90deg,var(--ca),var(--cb));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:.85;padding-right:6px}
+.ladder{display:flex;flex-wrap:wrap;gap:6px}.ladder span{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.45)}
+.ladder span.on{background:linear-gradient(90deg,var(--ca),var(--cb));color:#0B0B0F}
+.awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px}
+.aw{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;min-width:0}
+.aw b{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.03em;line-height:1.05;margin-top:2px}
+.aw small{font-size:11px;color:var(--ink2);line-height:1.25}
+.aw:not(.on) b{color:var(--ink2)}
+.aw.on .medal{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
+.abar{display:block;width:56px;height:4px;border-radius:2px;background:var(--fill);overflow:hidden;margin-top:2px}.abar i{display:block;height:100%;background:var(--ink2)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -362,7 +434,7 @@ details[open] summary::after{content:"–"}
 <nav class="tabs"><div>
   <button data-a="tab" data-v="today">Today</button><button data-a="tab" data-v="flow">Flow</button><button data-a="tab" data-v="habits">Habits</button><button data-a="tab" data-v="progress">Progress</button>
 </div></nav>
-<div id="sheetHost"></div><div id="banHost"></div><div id="toastHost"></div>
+<div id="sheetHost"></div><div id="banHost"></div><div id="toastHost"></div><div id="momentHost"></div><div id="storyHost"></div>
 
 <script>
 (function(){
@@ -464,7 +536,7 @@ function ghBlock(){if(col)return'<p>Saved privately to your Claude account. Open
 
 /* ---------- model ---------- */
 const getDay=d=>{const m=S.months[d.slice(0,7)];return(m&&m.days[d])||{}};
-function mutDay(d,fn){const k=d.slice(0,7),m=S.months[k]||(S.months[k]={days:{},t:0}),o=m.days[d]||(m.days[d]={});fn(o);touch('m-'+k)}
+function mutDay(d,fn){const b=snap(d),k=d.slice(0,7),m=S.months[k]||(S.months[k]={days:{},t:0}),o=m.days[d]||(m.days[d]={});fn(o);touch('m-'+k);setTimeout(()=>celebrate(d,b),40)}
 function planFor(d){const w=dow(d),p=S.cfg.plan;return{strength:p.strength.includes(w),ride:p.easy.includes(w)?'easy':p.hard.includes(w)?'hard':null,mind:p.mind.includes(w),weigh:S.cfg.weighDay===w}}
 function strFrac(o){const st=o.st||{},n=S.cfg.sets;let s=0;S.cfg.ex.forEach(e=>{s+=Math.min((st[e.id]||[]).length,n)});return s/(S.cfg.ex.length*n)}
 const mindFrac=o=>((o.mind&&o.mind.p?1:0)+(o.mind&&o.mind.s?1:0))/2;
@@ -543,26 +615,26 @@ function recap(key,label,r,from,to,kind){const w0=wBefore(from),w1=wInRange(from
   return'<section class="card g-ink recap"><div class="ch"><div class="grow"><span class="eyebrow mute">'+esc(label)+'</span><h2 class="d">'+verdict(r.score)+'</h2></div><div class="blk" style="background:var(--g-strength);color:#fff">'+Math.round(r.score*100)+'</div></div>'+
    '<div class="stats"><div class="stat"><b>'+r.strength+'/'+r.T.strength+'</b><small>Strength</small></div><div class="stat"><b>'+r.ride+'/'+r.T.ride+'</b><small>Rides</small></div><div class="stat"><b>'+r.mind+'/'+r.T.mind+'</b><small>Sits</small></div>'+
    '<div class="stat"><b>'+L(r.waterMl)+' L</b><small>Water</small></div><div class="stat"><b>'+r.salad+'/'+r.T.salad+'</b><small>Salad</small></div><div class="stat"><b>'+(dw==null?'–':(dw>0?'+':'')+dw.toFixed(1))+'</b><small>Kg change</small></div></div>'+
-   '<div class="rowbtns"><button class="big ink" data-a="openRecap" data-v="'+kind+'|'+from+'">See the '+kind+'</button><button class="big soft" data-a="dismiss" data-v="'+key+'">Done</button></div></section>'}
+   '<div class="rowbtns"><button class="big ink" data-a="story" data-v="'+kind+'|'+from+'">▶ Play the '+kind+'</button><button class="big soft" data-a="dismiss" data-v="'+key+'">Done</button></div></section>'}
 
 function cardStrength(d,o,wk){const c=S.cfg,st=o.st||{},done=strFrac(o)>=1;
-  let h='<section class="card'+(done?' done g-strength':'')+'"><div class="ch"><div class="blk'+(done?'':' g-strength')+'">'+fr(wk.strength,wk.T.strength)+'</div><div class="grow"><h3>Strength</h3><p>'+c.sets+' sets a move · tap what you did</p></div>'+(done?'<span class="tick">'+CHECK+'</span>':'')+'</div>';
+  let h='<section id="c-strength" class="card'+(done?' done g-strength':'')+'"><div class="ch"><div class="blk'+(done?'':' g-strength')+'">'+fr(wk.strength,wk.T.strength)+'</div><div class="grow"><h3>Strength</h3><p>'+c.sets+' sets a move · tap what you did</p></div>'+(done?'<span class="tick">'+CHECK+'</span>':'')+'</div>';
   c.ex.forEach(e=>{const a=st[e.id]||[],n=a.length;let dots='';for(let i=0;i<c.sets;i++)dots+='<i class="'+(i<n?'on':'')+'"></i>';if(n>c.sets)dots+='+'+(n-c.sets);
     h+='<div class="ex"><div class="exh"><b>'+esc(e.name)+'</b><span class="dots">'+dots+'</span>'+(n?'<button class="undo" data-a="undo" data-v="'+e.id+'" aria-label="Remove last '+esc(e.name)+' set">−</button>':'')+'</div><div class="chips">';
     e.v.forEach((v,i)=>{const k=a.filter(x=>x===String(i)).length;h+='<button class="chip'+(k?' on':'')+'" data-a="set" data-v="'+e.id+'|'+i+'">'+esc(v)+(k?'<small>×'+k+'</small>':'')+'</button>'});
     const k=a.filter(x=>x==='h').length;h+='<button class="chip hold'+(k?' on':'')+'" data-a="set" data-v="'+e.id+'|h">'+esc(e.h)+(k?'<small>×'+k+'</small>':'')+'</button></div></div>'});
   return h+'</section>'}
 function cardRide(d,o,wk,p){const done=!!o.ride,type=done?o.ride.type:(ui.rideType[d]||p.ride||'easy');
-  return'<section class="card'+(done?' done g-ride':'')+'"><div class="ch"><div class="blk'+(done?'':' g-ride')+'">'+fr(wk.ride,wk.T.ride)+'</div><div class="grow"><h3>Ride</h3><p>'+(done?o.ride.min+' min logged':'Pick the minutes to log it')+' · '+wk.easy+' easy, '+wk.hard+' hard this week</p></div>'+(done?'<span class="tick">'+CHECK+'</span>':'')+'</div>'+
+  return'<section id="c-ride" class="card'+(done?' done g-ride':'')+'"><div class="ch"><div class="blk'+(done?'':' g-ride')+'">'+fr(wk.ride,wk.T.ride)+'</div><div class="grow"><h3>Ride</h3><p>'+(done?o.ride.min+' min logged':'Pick the minutes to log it')+' · '+wk.easy+' easy, '+wk.hard+' hard this week</p></div>'+(done?'<span class="tick">'+CHECK+'</span>':'')+'</div>'+
    '<div class="seg"><button class="'+(type==='easy'?'on':'')+'" data-a="rtype" data-v="easy">Long &amp; easy</button><button class="'+(type==='hard'?'on':'')+'" data-a="rtype" data-v="hard">Fast &amp; hard</button></div>'+
    '<div class="chips">'+[30,45,60,90,120,150].map(m=>'<button class="chip'+(done&&o.ride.min===m?' on':'')+'" data-a="rmin" data-v="'+m+'">'+m+'<small>min</small></button>').join('')+'</div></section>'}
 function tile(on,act,v,title,sub){return'<button class="tile'+(on?' on':'')+'" data-a="'+act+'" data-v="'+v+'" aria-pressed="'+!!on+'"><span><b>'+title+'</b><small>'+sub+'</small></span><span class="o">'+CHECK+'</span></button>'}
 function cardMind(d,o,wk){const m=o.mind||{},done=mindFrac(o)>=1;
-  return'<section class="card'+(done?' done g-mind':'')+'"><div class="ch"><div class="blk'+(done?'':' g-mind')+'">'+fr(wk.mind,wk.T.mind)+'</div><div class="grow"><h3>Mindfulness</h3><p>Both practices make the sit</p></div>'+(done?'<span class="tick">'+CHECK+'</span>':'')+'</div>'+
+  return'<section id="c-mind" class="card'+(done?' done g-mind':'')+'"><div class="ch"><div class="blk'+(done?'':' g-mind')+'">'+fr(wk.mind,wk.T.mind)+'</div><div class="grow"><h3>Mindfulness</h3><p>Both practices make the sit</p></div>'+(done?'<span class="tick">'+CHECK+'</span>':'')+'</div>'+
    '<div class="tiles">'+tile(m.p,'mind','p','Padma&shy;sadhana','Yoga + pranayama')+tile(m.s,'mind','s','Sahaj','Meditation')+'</div></section>'}
 function cardFuel(d,o,wk){const w=o.water||0,n=Math.round(w/SIP);let g='';for(let i=0;i<10;i++)g+='<button class="'+(i<n?'on':'')+'" data-a="wseg" data-v="'+i+'" aria-label="'+((i+1)*SIP)+' ml"></button>';
   return'<section class="card fuel"><div class="ch"><div class="blk g-fuel">'+wk.waterDays+'/7</div><div class="grow"><h3>Fuel</h3><p>3 litres, salad, less sugar. Every day.</p></div></div>'+
-   '<div class="water"><div class="v d num">'+L(w)+'<small> / 3.0 L</small></div><div class="wbtns">'+(w>0?'<button class="big soft round" data-a="water" data-v="-1" aria-label="Remove 300 ml">−</button>':'')+'<button class="big fuel" data-a="water" data-v="1">+300 ml</button></div></div>'+
+   '<div class="water">'+glass(d,w)+'<div class="v d num" style="flex:1">'+L(w)+'<small> / 3.0 L</small></div><div class="wbtns">'+(w>0?'<button class="big soft round" data-a="water" data-v="-1" aria-label="Remove 300 ml">−</button>':'')+'<button class="big fuel" data-a="water" data-v="1">+300 ml</button></div></div>'+
    '<div class="glasses">'+g+'</div><div class="tiles">'+tile(o.salad,'flag','salad','Salad','Ate more greens')+tile(o.sugar,'flag','sugar','Low sugar','Kept it down')+'</div></section>'}
 function cardWeigh(d){const v=S.weights.w[d],prev=wBefore(d),dl=v!=null&&prev!=null?v-prev:null;
   return'<section class="card"><div class="ch"><div class="blk g-ink">KG</div><div class="grow"><h3>Weigh-in</h3><p>'+(v!=null?(dl==null?'First entry. The line starts here.':(dl>0?'+':'')+dl.toFixed(1)+' kg since last time'):'Once a week, same time of day')+'</p></div>'+
@@ -577,11 +649,153 @@ function gaugeCard(d){const s=dayScore(d);if(s==null)return'';const y=dayScore(a
   return'<section class="card gauge"><svg viewBox="0 0 300 168" role="img" aria-label="'+pct+' percent of '+(isT?'today':'the day')+' done"><defs><path id="ga" d="M8,146 A142,142 0 0 1 292,146"/></defs>'+
    '<text font-size="11" letter-spacing="3" fill="var(--ink2)" font-weight="700"><textPath href="#ga" startOffset="50%" text-anchor="middle">'+(isT?'GOALS REACHED TODAY':'GOALS REACHED')+'</textPath></text>'+c+
    '<text class="gn" x="150" y="134" text-anchor="middle" data-count="'+pct+'">'+pct+'</text><text x="150" y="158" text-anchor="middle" font-size="12" letter-spacing="3" font-weight="800" fill="var(--ink)">PERCENT</text></svg>'+
-   (dy==null?'':'<span class="vs '+(dy>=0?'up':'down')+'">'+Math.round(y*100)+'% yesterday <i>'+(dy>=0?'↗':'↘')+'</i></span>')+'</section>'}
+   (dy==null?'':'<span class="vs '+(dy>=0?'up':'down')+'">'+Math.round(y*100)+'% yesterday <i>'+(dy>=0?'↗':'↘')+'</i></span>')+lvlBar()+'</section>'}
+/* ================= motivation engine: celebrations, levels, awards, challenges, stories ================= */
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+const PCOL={strength:['#FFB21A','#FF6A1A','#FF1F6B'],ride:['#DFFF3D','#3DF2A8','#9BFF5A'],mind:['#5B5BFF','#B84DFF','#8A7BFF'],fuel:['#1FD1FF','#1F5BFF','#7FE7FF'],ink:['#fff','#A1A1A6','#FF1F6B'],night:['#FFB21A','#FF1F6B','#B84DFF','#5B5BFF']};
+/* --- particles --- */
+const FX={c:null,x:null,p:[],raf:0};
+function fxInit(){if(FX.c)return;const c=document.createElement('canvas');c.className='fx';c.setAttribute('aria-hidden','true');document.body.appendChild(c);FX.c=c;FX.x=c.getContext('2d');
+  const rs=()=>{const r=window.devicePixelRatio||1;c.width=innerWidth*r;c.height=innerHeight*r;FX.x.setTransform(r,0,0,r,0,0)};rs();addEventListener('resize',rs)}
+function burst(x,y,cols,n){if(RM())return;fxInit();for(let i=0;i<(n||46);i++){const a=Math.random()*Math.PI*2,v=2.5+Math.random()*6;
+  FX.p.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2.5,g:.18,mx:9,life:1,dec:.014+Math.random()*.02,s:3+Math.random()*4,c:cols[i%cols.length],sh:i%3===0?2:Math.random()<.5?0:1,r:Math.random()*6,vr:(Math.random()-.5)*.4})}fxRun()}
+function confetti(cols){if(RM())return;fxInit();for(let i=0;i<170;i++)FX.p.push({x:Math.random()*innerWidth,y:-10-Math.random()*innerHeight*.6,vx:(Math.random()-.5)*2,vy:1.5+Math.random()*2.5,g:.04,mx:3.2+Math.random(),life:1,dec:.0035+Math.random()*.003,s:6+Math.random()*5,c:cols[i%cols.length],sh:1,r:Math.random()*6,vr:(Math.random()-.5)*.25,wob:1+Math.random()*5});fxRun()}
+function fxRun(){if(FX.raf)return;const step=()=>{const x=FX.x,W=innerWidth,H=innerHeight;x.clearRect(0,0,W,H);FX.p=FX.p.filter(p=>p.life>0&&p.y<H+40);
+  FX.p.forEach(p=>{p.vy=Math.min(p.vy+p.g,p.mx);p.vx*=.985;p.x+=p.vx+(p.wob?Math.sin(p.y/26+p.wob)*.9:0);p.y+=p.vy;p.r+=p.vr;p.life-=p.dec;
+    x.globalAlpha=Math.max(0,Math.min(1,p.life*1.6));x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.r);
+    if(p.sh===1)x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);else if(p.sh===2){x.beginPath();for(let k=0;k<4;k++){x.lineTo(0,-p.s*.7);x.rotate(Math.PI/4);x.lineTo(0,-p.s*.22);x.rotate(Math.PI/4)}x.fill()}else{x.beginPath();x.arc(0,0,p.s/2,0,7);x.fill()}x.restore()});
+  x.globalAlpha=1;if(FX.p.length)FX.raf=requestAnimationFrame(step);else{FX.raf=0;x.clearRect(0,0,W,H)}};FX.raf=requestAnimationFrame(step)}
+function sfx(kind){if(!actx||!S.cfg.sound)return;try{if(actx.state==='suspended')actx.resume();const win=kind==='win',notes=win?[523.25,659.25,783.99,1046.5,1318.5]:[1174.66,1567.98];
+  notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*(win?.09:.06);o.type=win?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(win?.12:.09,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+(win?.7:.28));o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.75)})}catch(e){}}
+
+/* --- lifetime numbers, levels, awards --- */
+function lifeStats(){const t=TODAY(),c=S.cfg,L={days:0,str:0,ride:0,hard:0,long:0,mind:0,waterMl:0,salad:0,perfect:0,w3:0,w3best:0,sug:0,sugBest:0,xp:0,trees:[],pweeks:0};
+  for(let d=c.start;d<=t;d=addD(d,1)){const o=getDay(d),sc=dayScore(d)||0;L.xp+=Math.round(sc*100);if(Object.keys(o).length)L.days++;
+    if(strFrac(o)>=1)L.str++;if(o.ride){L.ride++;if(o.ride.type==='hard')L.hard++;if(o.ride.min>=120)L.long++}if(mindFrac(o)>=1)L.mind++;
+    L.waterMl+=o.water||0;if(o.salad)L.salad++;if(sc>=1)L.perfect++;if(sc>=.8)L.trees.push([d,sc]);
+    if((o.water||0)>=GOAL){L.w3++;L.w3best=Math.max(L.w3best,L.w3)}else if(d!==t)L.w3=0;
+    if(o.sugar){L.sug++;L.sugBest=Math.max(L.sugBest,L.sug)}else if(d!==t)L.sug=0}
+  for(let ws=weekStart(c.start);addD(ws,6)<=t;ws=addD(ws,7)){const r=rangeStats(ws,addD(ws,6));if(r.of&&r.hit===r.of)L.pweeks++}
+  const st=streaks(),ws=wKeys().map(k=>S.weights.w[k]);L.best=st.best;L.weighs=ws.length;L.lost=ws.length>1?Math.max(0,ws[0]-Math.min.apply(0,ws)):0;L.dayN=Math.max(1,diffD(c.start,t)+1);return L}
+const LV=[[0,'Rookie','#FFD60A','#FF9F0A'],[1500,'Mover','#FF9F0A','#FF375F'],[4000,'Contender','#FF375F','#BF5AF2'],[8000,'Athlete','#BF5AF2','#5E5CE6'],[13000,'Pro','#5E5CE6','#0A84FF'],[19000,'Elite','#0A84FF','#30D158'],[26000,'Legend','#30D158','#DFFF3D'],[33000,'Mythic','#FFFFFF','#FFB21A']];
+function levelOf(xp){let i=0;LV.forEach((l,j)=>{if(xp>=l[0])i=j});const nx=LV[i+1];return{i:i,name:LV[i][1],a:LV[i][2],b:LV[i][3],xp:xp,from:LV[i][0],to:nx?nx[0]:null}}
+const AW=[
+ ['first','First step','Log your first day','1','strength',1,L=>L.days],['perfect1','Perfect day','Finish every habit in one day','100','strength',1,L=>L.perfect],
+ ['perfect10','Perfect ten','10 perfect days','×10','strength',10,L=>L.perfect],['pweek','Perfect week','Hit every weekly target','WK','night',1,L=>L.pweeks],
+ ['streak7','On fire','A 7 day streak','7','strength',7,L=>L.best],['streak30','Unbroken','A 30 day streak','30','strength',30,L=>L.best],['streak100','Machine','A 100 day streak','100','night',100,L=>L.best],
+ ['str12','Iron','12 strength sessions','12','strength',12,L=>L.str],['str50','Steel','50 strength sessions','50','strength',50,L=>L.str],['str150','Titanium','150 strength sessions','150','night',150,L=>L.str],
+ ['ride10','Wheels','10 rides','10','ride',10,L=>L.ride],['ride50','Road warrior','50 rides','50','ride',50,L=>L.ride],['hard10','Speed demon','10 fast rides','F10','ride',10,L=>L.hard],['long','Long haul','One ride of 2 hours or more','2H','ride',1,L=>L.long],
+ ['mind30','Calm','30 full sits','30','mind',30,L=>L.mind],['mind150','Zen','150 full sits','150','mind',150,L=>L.mind],
+ ['water7','Hydrated','3 L a day, 7 days running','7D','fuel',7,L=>L.w3best],['water100','100 litres','100 L of water in total','100L','fuel',100,L=>Math.floor(L.waterMl/1000)],['water500','Reservoir','500 L of water in total','500L','fuel',500,L=>Math.floor(L.waterMl/1000)],
+ ['salad30','Green machine','30 salad days','30','ride',30,L=>L.salad],['sugar14','Sugar slayer','Low sugar 14 days running','14','fuel',14,L=>L.sugBest],
+ ['weigh12','Faithful','12 weigh-ins','12','ink',12,L=>L.weighs],['kg2','Lighter','2 kg down from your first weigh-in','-2','ink',2,L=>L.lost],['kg5','Transformed','5 kg down from your first weigh-in','-5','ink',5,L=>L.lost],
+ ['half','Halfway','Reach day 183','183','night',183,L=>L.dayN],['year','Year one','Reach day 365','365','night',365,L=>L.dayN]];
+const earned=L=>AW.filter(a=>a[6](L)>=a[5]);
+function W(){if(!S.cfg.won){S.cfg.won={};const L=lifeStats();earned(L).forEach(a=>{S.cfg.won[a[0]]=TODAY()});touch('config')}return S.cfg.won}
+function medal(a,on,size){const g=a[4]==='ink'?['#8E8E93','#1C1C1E']:(PCOL[a[4]]||PCOL.night),id='md'+a[0]+(on?1:0);
+  return'<svg class="medal'+(on?' on':'')+'" viewBox="0 0 64 64" style="width:'+(size||64)+'px" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+g[0]+'"/><stop offset="1" stop-color="'+g[g.length>3?3:1]+'"/></linearGradient></defs>'+
+   '<path d="M32 2l26 15v30L32 62 6 47V17z" fill="'+(on?'url(#'+id+')':'var(--fill)')+'"/><path d="M32 9l20 11.5v23L32 55 12 43.5v-23z" fill="none" stroke="'+(on?'rgba(255,255,255,.55)':'var(--line)')+'" stroke-width="1.5"/>'+
+   '<text x="32" y="'+(a[3].length>3?37:39)+'" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-style="italic" font-weight="800" font-size="'+(a[3].length>3?15:a[3].length>2?18:22)+'" fill="'+(on?(a[4]==='ride'?'#0B0B0F':'#fff'):'var(--ink3)')+'">'+esc(a[3])+'</text></svg>'}
+
+/* --- monthly challenge, picked from last month's weakest habit --- */
+const CHM={water:['Drink 3 L on N days',r=>r.waterDays,r=>r.T.daily,'fuel'],salad:['Eat salad on N days',r=>r.salad,r=>r.T.salad,'ride'],sugar:['Keep sugar low on N days',r=>r.sugar,r=>r.T.sugar,'fuel'],
+  strength:['Finish N strength sessions',r=>r.strength,r=>r.T.strength,'strength'],ride:['Ride N times',r=>r.ride,r=>r.T.ride,'ride'],mind:['Do N full sits',r=>r.mind,r=>r.T.mind,'mind']};
+function challenge(){const t=TODAY(),n=parse(t),ms=ymd(new Date(n.getFullYear(),n.getMonth(),1)),me=ymd(new Date(n.getFullYear(),n.getMonth()+1,0)),key=ms.slice(0,7),cur=rangeStats(ms,me),c=S.cfg;c.ch=c.ch||{};
+  let ch=c.ch[key];
+  if(!ch||!CHM[ch.m]){const pm=ymd(new Date(n.getFullYear(),n.getMonth()-1,1)),pe=ymd(new Date(n.getFullYear(),n.getMonth(),0)),prev=pe>=c.start?rangeStats(pm,pe):null,base=prev||cur;let best=null;
+    Object.keys(CHM).forEach(k=>{const m=CHM[k],T=m[2](base),cap=m[2](cur);if(!T||!cap)return;const ratio=m[1](base)/T;if(!best||ratio<best.r)best={k:k,r:ratio}});if(!best)return null;
+    const m=CHM[best.k],cap=m[2](cur),target=Math.max(Math.min(4,cap),Math.min(cap,prev?Math.ceil(m[1](prev)*1.25)+2:Math.ceil(cap*.6)));
+    ch=c.ch[key]={m:best.k,target:target};if(m[1](cur)>=target)W()['ch:'+key]=TODAY();touch('config')}
+  const m=CHM[ch.m],val=m[1](cur);return{key:key,month:MF[n.getMonth()],label:m[0].replace('N',ch.target),val:val,target:ch.target,g:m[3],done:val>=ch.target,left:diffD(t,me)}}
+function challengeCard(){const ch=challenge();if(!ch)return'';const pc=Math.min(100,ch.val/ch.target*100);
+  return'<section class="card chal'+(ch.done?' g-'+ch.g+' done':'')+'"><div class="ch"><div class="grow"><span class="eyebrow mute">'+ch.month+' challenge</span><h3 style="font-size:26px;margin-top:3px">'+esc(ch.label)+'</h3></div>'+(ch.done?'<span class="tick">'+CHECK+'</span>':'<div class="blk g-'+ch.g+'" style="font-size:20px">'+ch.val+'/'+ch.target+'</div>')+'</div>'+
+   '<div class="cbar"><i style="width:'+pc.toFixed(1)+'%;background:var(--g-'+ch.g+')"></i></div><p class="mute" style="margin:0;font-size:12.5px;font-weight:600">'+(ch.done?'Done. Anything more this month is a bonus.':(ch.target-ch.val)+' to go · '+ch.left+' day'+(ch.left===1?'':'s')+' left after today')+'</p></section>'}
+function missTwice(d){if(d!==TODAY())return'';const st=streaks();if(!st.risk)return'';
+  return'<section class="card g-night miss2"><span class="eyebrow mute">Yesterday slipped</span><h3 class="d" style="font-size:40px;margin:0">Don’t miss twice.</h3><p class="mute" style="margin:0;font-size:13.5px">Get today to 60% and your '+st.cur+'-day streak keeps burning.</p></section>'}
+function lvlBar(){const L=lifeStats(),l=levelOf(L.xp),pc=l.to?(l.xp-l.from)/(l.to-l.from)*100:100;
+  return'<button class="lvl" data-a="pv2" data-v="awards" aria-label="Level '+l.name+', '+l.xp+' XP"><span class="lname" style="background:linear-gradient(90deg,'+l.a+','+l.b+');-webkit-background-clip:text;background-clip:text">'+l.name+'</span><span class="lbar"><i style="width:'+pc.toFixed(1)+'%;background:linear-gradient(90deg,'+l.a+','+l.b+')"></i></span><span class="lxp num">'+l.xp.toLocaleString()+(l.to?' / '+l.to.toLocaleString():'')+' XP</span></button>'}
+
+/* --- water glass --- */
+let lastGlass={};
+function glass(d,w){const pc=Math.min(1,w/GOAL),y1=4+(1-pc)*80,y0=lastGlass[d]!=null?lastGlass[d]:y1;lastGlass[d]=y1;
+  return'<div class="glass" aria-hidden="true"><svg viewBox="0 0 60 88"><defs><clipPath id="gcl"><path d="M5 4h50l-5 78a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/></clipPath><linearGradient id="gfl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1FD1FF"/><stop offset="1" stop-color="#1F5BFF"/></linearGradient></defs>'+
+   '<g clip-path="url(#gcl)"><rect width="60" height="88" fill="var(--fill)"/><g class="wv" style="--y0:'+y0.toFixed(1)+'px;--y1:'+y1.toFixed(1)+'px"><path class="w2" d="M0 3Q15 -1 30 3T60 3T90 3T120 3V96H0Z" fill="#7FE7FF" opacity=".55"/><path class="w1" d="M0 4Q15 0 30 4T60 4T90 4T120 4V96H0Z" fill="url(#gfl)"/></g>'+
+   '<g class="bub"><circle cx="20" cy="80" r="1.6" fill="#fff" opacity=".6"/><circle cx="38" cy="84" r="1.2" fill="#fff" opacity=".5"/><circle cx="29" cy="88" r="1" fill="#fff" opacity=".5"/></g></g>'+
+   '<path d="M5 4h50l-5 78a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="none" stroke="var(--ink3)" stroke-opacity=".5" stroke-width="2"/></svg></div>'}
+
+/* --- what changed, and how to celebrate it --- */
+function doneKeys(d){const o=getDay(d),k={};if(strFrac(o)>=1)k.strength=1;if(o.ride)k.ride=1;if(mindFrac(o)>=1)k.mind=1;if((o.water||0)>=GOAL)k.water=1;if(o.salad)k.salad=1;if(o.sugar)k.sugar=1;Object.keys(o.h||{}).forEach(x=>{k['h:'+x]=1});return k}
+function closedPillars(d){const ws=weekStart(d),n=pillarNums(rangeStats(ws,addD(ws,6))),c={};PIL.forEach(p=>{const a=n[p.k];if(a[1]&&a[0]>=a[1])c[p.k]=1});return c}
+function snap(d){return{k:doneKeys(d),s:dayScore(d)||0,w:closedPillars(d),lv:levelOf(lifeStats().xp).i}}
+function burstAt(k){const sel={strength:'#c-strength',ride:'#c-ride',mind:'#c-mind',water:'.glass',salad:'[data-a=flag][data-v=salad]',sugar:'[data-a=flag][data-v=sugar]'}[k]||('[data-a=hab][data-v="'+k.slice(2)+'"]');
+  const el=document.querySelector(sel);if(!el)return;const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=k==='strength'||k==='ride'||k==='mind'?r.top+36:r.top+r.height/2;
+  const pg=k.indexOf('h:')===0?partG(k):{water:'fuel',salad:'fuel',sugar:'fuel'}[k]||k;burst(x,y,PCOL[pg]||PCOL.night,k.length<7?54:36);
+  el.classList.remove('popped');void el.offsetWidth;el.classList.add('popped')}
+function celebrate(d,b){const a=snap(d),fresh=Object.keys(a.k).filter(k=>!b.k[k]);fresh.forEach(burstAt);if(fresh.length)sfx('tick');
+  const won=W();
+  if(a.s>=1&&b.s<1&&!won['pd:'+d]){won['pd:'+d]=TODAY();touch('config');moment({kind:'perfect',d:d})}
+  PIL.forEach(p=>{if(a.w[p.k]&&!b.w[p.k])weekClosed(p)});
+  if(a.lv>b.lv)moment({kind:'level',lv:a.lv});
+  const L=lifeStats(),nw=earned(L).filter(x=>!won[x[0]]);nw.forEach(x=>{won[x[0]]=TODAY()});if(nw.length){touch('config');nw.forEach(x=>moment({kind:'award',a:x}))}
+  if(d===TODAY()){const ch=challenge();if(ch&&ch.done&&!won['ch:'+ch.key]){won['ch:'+ch.key]=TODAY();touch('config');moment({kind:'challenge',ch:ch})}}}
+function weekClosed(p){const n=pillarNums(rangeStats(weekStart(ui.date),addD(weekStart(ui.date),6)))[p.k];
+  $('#banHost').innerHTML='<div class="ban"><div class="g-'+(p.k==='fuel'?'fuel':p.k)+' wk-closed"><div class="grow"><small>Week closed · '+n[0]+'/'+n[1]+'</small><b>'+p.n+' ring closed.</b></div><span class="tick">'+CHECK+'</span></div></div>';
+  burst(innerWidth/2,70,PCOL[p.k],60);sfx('win');clearTimeout(weekClosed.t);weekClosed.t=setTimeout(()=>{$('#banHost').innerHTML=''},3800)}
+
+/* --- full-screen moments, one at a time --- */
+const MQ=[];let mOpen=false;
+function moment(m){MQ.push(m);if(!mOpen)nextMoment()}
+function nextMoment(){const m=MQ.shift(),host=$('#momentHost');if(!m){mOpen=false;host.innerHTML='';return}mOpen=true;let ca,cb,eb,title,sub,art='',cols;
+  if(m.kind==='perfect'){ca='#FF6A1A';cb='#FF1F6B';eb=fmtDay(m.d);title='Perfect day.';sub='Every habit done. This is how a year gets built.';cols=PCOL.strength.concat('#fff')}
+  else if(m.kind==='level'){const l=LV[m.lv],nx=LV[m.lv+1];ca=l[2];cb=l[3];eb='Level up';title=l[1]+'.';sub=nx?'Next up: '+nx[1]+' at '+nx[0].toLocaleString()+' XP.':'The top. Nothing above this.';cols=[l[2],l[3],'#fff'];
+    art='<div class="lv-badge" style="background:linear-gradient(135deg,'+l[2]+','+l[3]+')">'+(m.lv+1)+'</div>'}
+  else if(m.kind==='award'){const g=PCOL[m.a[4]]||PCOL.night;ca=g[0];cb=g[1];eb='Award unlocked';title=m.a[1]+'.';sub=m.a[2]+'.';cols=g.concat('#fff');art='<div class="mo-medal">'+medal(m.a,true,150)+'</div>'}
+  else{ca='#5B5BFF';cb='#B84DFF';eb=m.ch.month+' challenge';title='Challenge done.';sub=m.ch.label+'. Done with '+m.ch.left+' days to spare.';cols=PCOL.mind.concat('#fff')}
+  host.innerHTML='<div class="moment" data-a="momentX" role="dialog" aria-modal="true" aria-label="'+esc(title)+'" style="--ca:'+ca+';--cb:'+cb+'"><div class="mo-in">'+art+'<span class="eyebrow">'+esc(eb)+'</span><h2 class="d">'+esc(title)+'</h2><p>'+esc(sub)+'</p><button class="big mo-btn" data-a="momentX">Keep going</button></div></div>';
+  confetti(cols);sfx('win')}
+
+/* --- recap stories --- */
+let STY=null;
+function storySlides(kind,from){const t=TODAY(),to=kind==='week'?addD(from,6):ymd(new Date(parse(from).getFullYear(),parse(from).getMonth()+1,0)),end=to>t?t:to,r=rangeStats(from,end),st=streaks();
+  let bd=null,bs=-1;for(let d=from;d<=end;d=addD(d,1)){const x=dayScore(d);if(x!=null&&x>bs){bs=x;bd=d}}
+  const w0=wBefore(from),w1=wInRange(from,to),dw=w0!=null&&w1!=null?w1-w0:null,nm=kind==='week'?'Your week':MF[parse(from).getMonth()],DF=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],sl=[];
+  sl.push({g:'g-ink',eb:kind==='week'?weekLabel(from):String(parse(from).getFullYear()),big:nm+'.',sub:'Here’s how it went. Tap to skip ahead.'});
+  sl.push({g:'g-strength',eb:'Overall',num:Math.round(r.score*100),unit:'%',sub:verdict(r.score)+' '+r.hit+' of '+r.of+' targets hit.'});
+  if(bd)sl.push({g:'g-night',eb:'Best day',big:DF[dow(bd)]+'.',sub:Math.round(bs*100)+'% on '+fmtDay(bd)+'.'});
+  if(r.T.strength)sl.push({g:'g-strength',eb:'Strength',num:r.strength,unit:'/'+r.T.strength,sub:'Sessions finished, every move, every set.'});
+  if(r.T.ride)sl.push({g:'g-ride',eb:'Rides',num:r.ride,unit:'/'+r.T.ride,sub:r.easy+' long and easy, '+r.hard+' fast and hard.'});
+  if(r.T.mind)sl.push({g:'g-mind',eb:'Mindfulness',num:r.mind,unit:'/'+r.T.mind,sub:'Full sits of Padmasadhana and Sahaj.'});
+  sl.push({g:'g-fuel',eb:'Water',big:L(r.waterMl)+' L',sub:r.waterDays+' days at 3 litres. '+r.salad+' salad days, '+r.sugar+' low-sugar days.'});
+  sl.push({g:'g-night',eb:'Streak',num:st.cur,unit:st.cur===1?' day':' days',sub:dw==null?'Best ever: '+st.best+' days.':(dw>0?'+':'')+dw.toFixed(1)+' kg on the scale. Best streak: '+st.best+' days.'});
+  sl.push({g:'g-ink',eb:'Next',big:'Go again.',sub:'Same plan, one notch better.'});return sl}
+function story(kind,from){STY={sl:storySlides(kind,from),i:0,t:0};drawStory()}
+function drawStory(){clearTimeout(STY&&STY.t);if(!STY){$('#storyHost').innerHTML='';return}const s=STY.sl[STY.i];
+  $('#storyHost').innerHTML='<div class="story '+s.g+'" data-a="stTap" role="dialog" aria-modal="true" aria-label="Recap"><div class="st-bars">'+STY.sl.map((x,i)=>'<i class="'+(i<STY.i?'full':i===STY.i?'run':'')+'"><b></b></i>').join('')+'</div>'+
+   '<button class="st-x" data-a="stX" aria-label="Close recap">×</button><div class="st-body" key="'+STY.i+'"><span class="eyebrow">'+esc(s.eb)+'</span>'+
+   (s.num!=null?'<div class="st-num d"><span data-count="'+s.num+'">'+s.num+'</span><small>'+esc(s.unit)+'</small></div>':'<div class="st-num d st-word">'+esc(s.big)+'</div>')+'<p>'+esc(s.sub)+'</p></div></div>';
+  countUp($('#storyHost'));if(STY.i===1)confetti(PCOL.strength);STY.t=setTimeout(()=>{if(!STY)return;if(STY.i<STY.sl.length-1){STY.i++;drawStory()}else{STY=null;drawStory()}},4200)}
+
+/* --- forest: one tree per strong day --- */
+function forestCard(){const L=lifeStats(),tr=L.trees,cols=16,cw=21,ch=26,rows=Math.max(1,Math.ceil(tr.length/cols));
+  if(!tr.length)return'<section class="card"><span class="eyebrow mute">Your forest</span><p class="mute" style="margin:0;font-size:13.5px">Every day you reach 80% plants a tree here. Over a year, it becomes a forest.</p></section>';
+  let g='';tr.forEach((t,i)=>{const x=(i%cols)*cw+cw/2,y=Math.floor(i/cols)*ch+ch,h=12+t[1]*10,col=heat(t[1]);
+    g+='<g class="tree" style="--dl:'+Math.min(i*25,1500)+'ms" transform="translate('+x.toFixed(1)+' '+y+')"><rect x="-1.2" y="-4" width="2.4" height="4" fill="var(--ink3)"/><path d="M0 '+(-h)+'L7 -4H-7Z" fill="'+col+'"/><path d="M0 '+(-h-4)+'L5 '+(-h*.45)+'H-5Z" fill="'+col+'" opacity=".8"/></g>'});
+  return'<section class="card"><div class="ptitle" style="gap:12px"><span class="eyebrow mute">Your forest</span><span class="mute" style="font-size:12px;font-weight:600">'+tr.length+' tree'+(tr.length===1?'':'s')+' · one per 80% day</span></div><svg class="forest" viewBox="0 -6 '+(cols*cw)+' '+(rows*ch+8)+'" role="img" aria-label="'+tr.length+' trees">'+g+'</svg></section>'}
+
+/* --- awards page --- */
+function awardsView(){const L=lifeStats(),l=levelOf(L.xp),won=W(),e=AW.filter(a=>won[a[0]]||a[6](L)>=a[5]).length,pc=l.to?(l.xp-l.from)/(l.to-l.from)*100:100;
+  let h='<section class="card viz lvcard" style="--ca:'+l.a+';--cb:'+l.b+'"><div class="vz-top"><span class="eyebrow" style="color:var(--mute)">Level '+(l.i+1)+' of '+LV.length+'</span><span class="pill">'+L.xp.toLocaleString()+' XP</span></div>'+
+   '<div class="lv-name d">'+l.name+'</div><div class="lbar big"><i style="width:'+pc.toFixed(1)+'%;background:linear-gradient(90deg,'+l.a+','+l.b+')"></i></div>'+
+   '<p style="margin:0;font-size:13px;color:var(--mute)">'+(l.to?(l.to-l.xp).toLocaleString()+' XP to '+LV[l.i+1][1]+'. Every day earns up to 100 XP.':'You reached the top level.')+'</p>'+
+   '<div class="ladder">'+LV.map((x,i)=>'<span class="'+(i<=l.i?'on':'')+'" style="--ca:'+x[2]+';--cb:'+x[3]+'">'+x[1]+'</span>').join('')+'</div></section>'+challengeCard();
+  h+='<section class="card"><div class="ptitle" style="gap:12px"><span class="eyebrow mute">Awards</span><span class="mute" style="font-size:12px;font-weight:600">'+e+' of '+AW.length+' unlocked</span></div><div class="awards">'+
+   AW.map(a=>{const on=!!won[a[0]]||a[6](L)>=a[5],v=Math.min(a[5],a[6](L));return'<div class="aw'+(on?' on':'')+'">'+medal(a,on,64)+'<b>'+esc(a[1])+'</b><small>'+(on?(won[a[0]]?fmtDay(won[a[0]]):'Unlocked'):esc(a[2]))+'</small>'+(on?'':'<span class="abar"><i style="width:'+(v/a[5]*100).toFixed(1)+'%"></i></span>')+'</div>'}).join('')+'</div></section>';
+  return h}
+
 function vToday(){const d=ui.date,o=getDay(d),p=planFor(d),ws=weekStart(d),wk=rangeStats(ws,addD(ws,6)),c=S.cfg;
   const show={strength:p.strength||strFrac(o)>0||ui.extra[d+'strength'],ride:p.ride||o.ride||ui.extra[d+'ride'],mind:p.mind||mindFrac(o)>0||ui.extra[d+'mind']};
   const tk=k=>t2m(c.times[k==='ride'?(p.ride||'easy'):k]),order=['mind','strength','ride'].sort((a,b)=>tk(a)-tk(b));
-  let h='<div id="hero">'+hero()+'</div>'+strip()+gaugeCard(d)+recapCards();
+  let h='<div id="hero">'+hero()+'</div>'+strip()+missTwice(d)+gaugeCard(d)+(d===TODAY()?challengeCard():'')+recapCards();
   if(p.weigh||S.weights.w[d]!=null)h+=cardWeigh(d);
   order.forEach(k=>{if(!show[k])return;h+=k==='strength'?cardStrength(d,o,wk):k==='ride'?cardRide(d,o,wk,p):cardMind(d,o,wk)});
   h+=cardFuel(d,o,wk);
@@ -630,7 +844,7 @@ function ringsSvg(nums){let defs='',arcs='';
     arcs+='<circle cx="100" cy="100" r="'+R+'" fill="none" stroke="'+p.b+'" stroke-opacity=".18" stroke-width="15"/>';
     if(v>0)arcs+='<circle class="arc" style="--c:'+c.toFixed(1)+';--d:'+(i*.12)+'s;--gc:'+p.b+'" cx="100" cy="100" r="'+R+'" fill="none" stroke="url(#rg-'+p.k+')" stroke-width="15" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+(c*(1-v)).toFixed(1)+'" transform="rotate(-90 100 100)"/>'});
   return'<svg class="rings" viewBox="0 0 200 200" role="img" aria-label="'+PIL.map(p=>p.n+' '+nums[p.k][0]+' of '+nums[p.k][1]).join(', ')+'"><defs>'+defs+'</defs>'+arcs+'</svg>'}
-function streaks(){const t=TODAY();let run=0,best=0;for(let d=S.cfg.start;d<=t;d=addD(d,1)){const s=dayScore(d);if(s!=null&&s>=.6){run++;if(run>best)best=run}else if(d!==t)run=0}return{cur:run,best:best}}
+function streaks(){const t=TODAY();let run=0,best=0,miss=0;for(let d=S.cfg.start;d<=t;d=addD(d,1)){const s=dayScore(d);if(s!=null&&s>=.6){run++;miss=0;if(run>best)best=run}else if(d!==t){miss++;if(miss>=2)run=0}}return{cur:run,best:best,risk:run>0&&miss===1}}
 function stageCard(label,r){const nums=pillarNums(r),st=streaks();
   return'<section class="card viz"><div class="vz-top"><span class="eyebrow" style="color:var(--mute)">'+esc(label)+'</span><span class="pill">'+r.hit+' of '+r.of+' targets</span></div>'+
    '<div class="vz-rings">'+ringsSvg(nums)+'<div class="legend">'+PIL.map(p=>'<div class="lg"><i style="--gc:'+p.b+';background:linear-gradient(135deg,'+p.a+','+p.b+')"></i><span>'+p.n+'</span><b>'+(nums[p.k][1]?nums[p.k][0]+'<small style="font-size:15px;opacity:.55">/'+nums[p.k][1]+'</small>':'–')+'</b></div>').join('')+'</div></div>'+
@@ -670,19 +884,20 @@ function orbitCard(){const c=S.cfg,t=TODAY(),hs=weekStart(c.start),W=53,cx=200,c
    '<div class="vz-foot"><div class="hot"><b data-count="'+st.cur+'">'+st.cur+'</b><span>Day streak</span></div><div><b data-count="'+st.best+'">'+st.best+'</b><span>Best streak</span></div><div><b><span data-count="'+avg+'">'+avg+'</span><small>%</small></b><span>Average day</span></div></div></section>'}
 function smooth(pts){const f=q=>q[0].toFixed(1)+','+q[1].toFixed(1);if(pts.length<3)return'M'+pts.map(f).join(' L');let d='M'+f(pts[0]);
   for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;d+=' C'+f([p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6])+' '+f([p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6])+' '+f(p2)}return d}
-function countUp(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
-  document.querySelectorAll('#view [data-count]').forEach(el=>{const to=+el.dataset.count;if(!(to>0))return;const t0=performance.now();el.textContent='0';
+function countUp(root){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+  (root||document.getElementById('view')).querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count;if(!(to>0))return;const t0=performance.now();el.textContent='0';
     const f=now=>{const k=Math.min(1,(now-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 function vProgress(){const t=TODAY(),c=S.cfg;
-  let h='<div class="seg three" style="background:var(--fill)"><button class="'+(ui.pv==='week'?'on':'')+'" data-a="pv" data-v="week">Week</button><button class="'+(ui.pv==='month'?'on':'')+'" data-a="pv" data-v="month">Month</button><button class="'+(ui.pv==='year'?'on':'')+'" data-a="pv" data-v="year">Year</button></div>';
+  let h='<div class="seg four" style="background:var(--fill)"><button class="'+(ui.pv==='week'?'on':'')+'" data-a="pv" data-v="week">Week</button><button class="'+(ui.pv==='month'?'on':'')+'" data-a="pv" data-v="month">Month</button><button class="'+(ui.pv==='year'?'on':'')+'" data-a="pv" data-v="year">Year</button><button class="'+(ui.pv==='awards'?'on':'')+'" data-a="pv" data-v="awards">Awards</button></div>';
   if(ui.pv==='week'){const ws=addD(weekStart(t),ui.off.week*7),we=addD(ws,6),r=rangeStats(ws,we);
     h+='<div class="ptitle"><button class="nav" data-a="pnav" data-v="-1" aria-label="Previous week">‹</button><h2 class="d">'+(ui.off.week===0?'This week':ui.off.week===-1?'Last week':weekLabel(ws))+'</h2><button class="nav" data-a="pnav" data-v="1" aria-label="Next week"'+(ui.off.week>=0?' disabled':'')+'>›</button></div>'+
      stageCard(weekLabel(ws),r)+weekBars(ws)+quotaCard(r)+weightCard(ws,we)}
   else if(ui.pv==='month'){const n=parse(t),m0=new Date(n.getFullYear(),n.getMonth()+ui.off.month,1),ms=ymd(m0),me=ymd(new Date(m0.getFullYear(),m0.getMonth()+1,0)),r=rangeStats(ms,me);
     h+='<div class="ptitle"><button class="nav" data-a="pnav" data-v="-1" aria-label="Previous month">‹</button><h2 class="d">'+MF[m0.getMonth()]+'</h2><button class="nav" data-a="pnav" data-v="1" aria-label="Next month"'+(ui.off.month>=0?' disabled':'')+'>›</button></div>'+
      stageCard(MF[m0.getMonth()]+' '+m0.getFullYear(),r)+dnaCard(ms,me)+quotaCard(r)+weightCard(ms,me)}
+  else if(ui.pv==='awards')h+=awardsView();
   else{const end=addD(c.start,364),r=rangeStats(c.start,end<t?end:t);
-    h+=orbitCard()+'<section class="card"><div class="stats"><div class="stat"><b>'+r.strength+'</b><small>Strength</small></div><div class="stat"><b>'+r.ride+'</b><small>Rides</small></div><div class="stat"><b>'+r.mind+'</b><small>Sits</small></div><div class="stat"><b>'+L(r.waterMl)+'</b><small>Litres</small></div><div class="stat"><b>'+r.salad+'</b><small>Salad days</small></div><div class="stat"><b>'+r.sugar+'</b><small>Low sugar</small></div></div></section>'+weightCard(null,null)}
+    h+=orbitCard()+forestCard()+'<section class="card"><div class="stats"><div class="stat"><b>'+r.strength+'</b><small>Strength</small></div><div class="stat"><b>'+r.ride+'</b><small>Rides</small></div><div class="stat"><b>'+r.mind+'</b><small>Sits</small></div><div class="stat"><b>'+L(r.waterMl)+'</b><small>Litres</small></div><div class="stat"><b>'+r.salad+'</b><small>Salad days</small></div><div class="stat"><b>'+r.sugar+'</b><small>Low sugar</small></div></div></section>'+weightCard(null,null)}
   return h}
 
 /* habits page */
@@ -716,7 +931,7 @@ function readH(){const s=ui.sheet;if(!s||s.kind!=='habit')return;const h=H(s.arg
 function openItem(id){draft=null;hdraft=null;if(id.indexOf('c:')===0||(id[0]==='w'&&id.length<=2))openSheet('item',id);else openSheet('habit',id)}
 
 function render(){const t=TODAY(),n=Math.max(1,diffD(S.cfg.start,t)+1);
-  {const st=streaks();$('#streak').innerHTML=st.cur?'<svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 0c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-6 1 1 2 2 2 3 0-4 1-6 2-9z" fill="url(#fl)"/><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB21A"/><stop offset="1" stop-color="#FF1F6B"/></linearGradient></defs></svg><b>'+st.cur+'</b>':'';$('#streak').setAttribute('aria-label',st.cur+' day streak')}
+  {const st=streaks();const fz=14+Math.min(st.cur,60)/60*8;$('#streak').className='streak'+(st.cur>=30?' blaze':st.cur>=7?' hot':'');$('#streak').innerHTML=st.cur?'<svg viewBox="0 0 16 20" aria-hidden="true" style="width:'+fz.toFixed(1)+'px;height:'+(fz*1.3).toFixed(1)+'px"><path class="fl" d="M8 0c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-6 1 1 2 2 2 3 0-4 1-6 2-9z" fill="url(#fl)"/><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB21A"/><stop offset="1" stop-color="#FF1F6B"/></linearGradient></defs></svg><b>'+st.cur+'</b>':'';$('#streak').setAttribute('aria-label',st.cur+' day streak')}
   $('#daycount').innerHTML='Day '+String(Math.min(n,365)).padStart(3,'0')+' <span>/ 365</span>';
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===ui.tab));
   $('#view').innerHTML=ui.tab==='today'?vToday():ui.tab==='flow'?vFlow():ui.tab==='habits'?vHabits():vProgress();if(ui.tab==='progress'||ui.tab==='today')countUp()}
@@ -784,7 +999,7 @@ const A={
    if(gh)ghPush(true);s_reset=false;ui.date=TODAY();closeSheet();toast('Fresh start. Day one.')},
  weigh(v){const cur=S.weights.w[v],prev=wBefore(addD(v,1));wv=cur!=null?cur:prev!=null?prev:70;openSheet('weigh',v)},
  wstep(v){const i=$('#wv');wv=Math.round(((parseFloat(i.value)||wv)+ +v)*10)/10;i.value=wv.toFixed(1)},
- wsave(v){const x=parseFloat($('#wv').value);if(!(x>20&&x<400)){toast('Enter a weight in kilograms');return}S.weights.w[v]=Math.round(x*10)/10;touch('weights');closeSheet();toast('Weight logged')},
+ wsave(v){const x=parseFloat($('#wv').value);if(!(x>20&&x<400)){toast('Enter a weight in kilograms');return}const b=snap(v);S.weights.w[v]=Math.round(x*10)/10;touch('weights');closeSheet();toast('Weight logged');setTimeout(()=>celebrate(v,b),40)},
  wdel(v){delete S.weights.w[v];touch('weights');closeSheet()},
  addRem(){draft=null;openSheet('item','new')},
  editItem(v){openItem(v)},
@@ -817,6 +1032,11 @@ const A={
    catch(e){gh=null;try{localStorage.removeItem(GHK)}catch(x){}ghState='off';toast(e.m||((e.status===403||e.status===404)?'The token can’t read that repo’s contents':'Couldn’t reach GitHub. Try again.'));if(ui.sheet)drawSheet()}},
  ghOff(){gh=null;ghState='off';clearTimeout(ghT);try{localStorage.removeItem(GHK)}catch(x){}drawSheet()},
  ghNow(){ghSync().then(()=>{if(ui.sheet&&ui.sheet.kind==='settings')drawSheet()});drawSheet()},
+ story(v){const a=v.split('|');story(a[0],a[1])},
+ stX(){STY=null;drawStory()},
+ stTap(v,b,e){if(!STY)return;if(e.clientX<innerWidth/3){if(STY.i>0)STY.i--}else if(STY.i<STY.sl.length-1)STY.i++;else STY=null;drawStory()},
+ momentX(){nextMoment()},
+ pv2(v){ui.tab='progress';ui.pv=v;render();window.scrollTo(0,0)},
  banX(){$('#banHost').innerHTML=''}
 };
 function readDraft(){if(!draft)return;const a=$('#rem-title'),b=$('#rem-time');if(a)draft.title=a.value.trim();if(b&&b.value)draft.time=b.value}
@@ -857,7 +1077,7 @@ function tick(){const t=TODAY(),key=t+'|'+isNight();
   const nl=$('#nowl');if(nl)nl.style.top=Math.round((nowMin()-F0)*PX)+'px';
   checkReminders()}
 
-saveLocal();render();lastKey=TODAY()+'|'+isNight();checkReminders();setInterval(tick,20000);initSync();if(gh)ghSync();
+W();saveLocal();render();lastKey=TODAY()+'|'+isNight();checkReminders();setInterval(tick,20000);initSync();if(gh)ghSync();
 })();
 </script>
 
