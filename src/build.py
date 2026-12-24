@@ -28,3 +28,9 @@ tail = """
 """
 (root / "index.html").write_text(head + body + tail)
 print("built index.html")
+
+# Artifact copy for claude.ai: the app content alone; claude.ai adds the page skeleton itself.
+# No service worker or web-app manifest; inside Claude it saves to the Claude account.
+(root / "artifact").mkdir(exist_ok=True)
+(root / "artifact" / "index.html").write_text(body)
+print("built artifact/index.html")

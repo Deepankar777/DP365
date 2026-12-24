@@ -17,6 +17,7 @@
 <body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Year One</title>
+<meta name="claude:search" content="A one-year habit tracker for strength training, cycling, mindfulness, water, salad and sugar, with a daily brief, a drag-and-drop day timeline and weekly weigh-ins. Bold condensed italic type on gradient blocks, with glowing activity rings, a year-in-orbit dot chart, streaks, levels, awards and confetti celebrations. Similar to Apple Fitness rings, Streaks and Duolingo-style gamified habit apps.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one phone-width column, three tabs. Quiet Apple neutrals; colour only arrives as gradient blocks (one per pillar) and as the reward state of a finished card. */
@@ -529,7 +530,7 @@ async function ghPush(force){if(!gh)return;if(ghBusy){ghAgain=true;return}ghBusy
 function ghSchedule(ms){if(!gh)return;ghPending=true;clearTimeout(ghT);ghT=setTimeout(()=>ghPush(),ms||2500)}
 async function ghSync(){if(!gh||ghBusy)return;ghState='busy';try{const m=await ghPull();if(m.changed&&!ui.sheet)render();if(m.ahead)await ghPush();else{ghState='ok';ghLast=Date.now();ghMsg=''}}catch(e){ghFail(e)}}
 document.addEventListener('visibilitychange',()=>{if(!gh)return;if(document.visibilityState==='visible'){if(Date.now()-ghLast>30000)ghSync()}else if(ghPending){clearTimeout(ghT);ghPush()}});
-function ghBlock(){if(col)return'<p>Saved privately to your Claude account. Open Year One on any device and it’s all there.</p>';
+function ghBlock(){if(!col&&!gh&&!/\.(github\.io|netlify\.app)$/.test(location.hostname)&&window.claude)return'<p>Saved on this device for now. Your log saves to your Claude account once Year One finishes connecting.</p>';if(col)return'<p>Saved privately to your Claude account. Open Year One on any device and it’s all there.</p>';
   if(gh){const d=new Date(ghLast);return'<div><h4>Backup and sync</h4><p>'+(ghState==='error'?esc(ghMsg):ghState==='busy'?'Syncing with '+esc(gh.repo)+'…':'Backed up to '+esc(gh.repo)+(ghLast?' at '+pad(d.getHours())+':'+pad(d.getMinutes()):'')+'. Every change saves there automatically.')+'</p><div class="rowbtns" style="margin-top:10px"><button class="big soft" data-a="ghOff">Disconnect</button><button class="big ink" data-a="ghNow">Sync now</button></div></div>'}
   const u=/\.github\.io$/.test(location.hostname)?location.hostname.split('.')[0]+'/dp365-data':'';
   return'<div><h4>Backup and sync</h4><p style="margin-bottom:10px">Saved on this device only. Connect a private GitHub repo to back it up and sync it across your devices.</p><div style="display:flex;flex-direction:column;gap:8px"><input class="field" id="gh-repo" placeholder="username/dp365-data" value="'+esc(u)+'" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="GitHub repo, as username/repo"><input class="field" id="gh-token" type="password" placeholder="Paste access token" autocomplete="off" aria-label="GitHub access token"><button class="big ink" data-a="ghOn">Connect</button></div></div>'}
